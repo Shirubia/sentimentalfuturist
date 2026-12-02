@@ -653,6 +653,14 @@ svg.rss:hover {
   transition: all 0.5s ease-in-out;
 }
 
+a.linklog-rss {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  font-size: 0.5em;
+  vertical-align: central;
+}
+
 nav.breadcrumbs {
   color: var(--color-subtle);
   margin-block-end: 1rem;

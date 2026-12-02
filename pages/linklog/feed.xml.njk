@@ -1,0 +1,27 @@
+---
+layout: null
+permalink: /linklog/feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+    <channel>
+        <title>sentimentalfuturist.net Linklog</title>
+        <link>{{ site.url }}/linklog/</link>
+        <atom:link href="{{ site.url }}/linklog/feed.xml" rel="self" type="application/rss+xml"/>
+        <description>Interesting links collected on the Linklog</description>
+        <language>en</language>
+        {% if collections.linklog | length %}
+            <lastBuildDate>{{ collections.linklog[0].date | dateToRfc822 }}</lastBuildDate>
+        {% endif %}
+        {% for item in collections.linklog %}
+            <item>
+                <title>{{ item.data.title | escape }}</title>
+                <link>{{ site.url }}{{ item.url }}</link>
+                <guid isPermaLink="true">{{ site.url }}{{ item.url }}</guid>
+                <pubDate>{{ item.date | dateToRfc822 }}</pubDate>
+                <description>{{ item.data.externalUrl | escape }}{% if item.templateContent %} — {{ item.templateContent | striptags | escape }}{% endif %}</description>
+            </item>
+        {% endfor %}
+    </channel>
+</rss>
